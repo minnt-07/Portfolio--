@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michiko — My Design Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf4e8;
+    --warm-white: #f5edd8;
+    --orange: #e8813a;
+    --deep-orange: #d4622a;
+    --brown: #5c2410;
+    --dark-brown: #3d1a0a;
+    --teal: #2e7a72;
+    --red: #c84b2f;
+    --yellow: #f0c040;
+    --muted-pink: #e8c4a8;
+    --stripe1: #2e7a72;
+    --stripe2: #c84b2f;
+    --stripe3: #e8813a;
+    --stripe4: #f0c040;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    font-family: 'Instrument Sans', sans-serif;
+    color: var(--brown);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 16px; height: 16px;
+    background: var(--orange);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    mix-blend-mode: multiply;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 2px solid var(--brown);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.1s ease;
+  }
+
+  /* Stripe decoration */
+  .stripes {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .stripes span {
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+  }
+  .stripes span:nth-child(1) { background: var(--stripe1); }
+  .stripes span:nth-child(2) { background: var(--stripe2); }
+  .stripes span:nth-child(3) { background: var(--stripe3); }
+  .stripes span:nth-child(4) { background: var(--stripe4); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(250, 244, 232, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--brown);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--brown);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--brown);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--orange);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .blob1 { width: 500px; height: 500px; background: var(--orange); top: -100px; right: -100px; }
+  .blob2 { width: 400px; height: 400px; background: var(--yellow); bottom: -80px; left: 200px; }
+  .blob3 { width: 300px; height: 300px; background: var(--muted-pink); top: 40%; left: -80px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--brown);
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 32px;
+    animation: slideIn 0.8s ease forwards;
+  }
+  .hero-tag::before {
+    content: '★';
+    color: var(--yellow);
+    font-size: 0.9rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 9vw, 9rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--brown);
+    animation: slideIn 0.9s ease 0.1s both;
+    position: relative;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 3px var(--brown);
+    color: transparent;
+  }
+  .hero-title .orange { color: var(--orange); }
+  .hero-subtitle {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.5vw, 2rem);
+    color: var(--deep-orange);
+    margin-top: 20px;
+    margin-bottom: 48px;
+    animation: slideIn 1s ease 0.2s both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: slideIn 1s ease 0.35s both;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--brown);
+    color: var(--cream);
+    border-color: var(--brown);
+  }
+  .btn-primary:hover {
+    background: var(--orange);
+    border-color: var(--orange);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(232,129,58,0.4);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--brown);
+    border-color: var(--brown);
+  }
+  .btn-ghost:hover {
+    background: var(--brown);
+    color: var(--cream);
+    transform: translateY(-3px);
+  }
+
+  .hero-corner-stripes {
+    position: absolute;
+    bottom: 40px;
+    right: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transform: rotate(-45deg);
+  }
+  .hero-corner-stripes span {
+    display: block;
+    height: 5px;
+    border-radius: 3px;
+  }
+  .hero-corner-stripes span:nth-child(1) { width: 60px; background: var(--teal); }
+  .hero-corner-stripes span:nth-child(2) { width: 60px; background: var(--red); }
+  .hero-corner-stripes span:nth-child(3) { width: 60px; background: var(--orange); }
+  .hero-corner-stripes span:nth-child(4) { width: 60px; background: var(--yellow); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 48px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--brown);
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--brown);
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+  }
+  .section-label::before { content: '—'; }
+
+  .about-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--brown);
+    margin-bottom: 24px;
+  }
+  .about-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--dark-brown);
+    opacity: 0.85;
+    margin-bottom: 16px;
+  }
+
+  .contact-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--warm-white);
+    border: 1.5px solid var(--brown);
+    border-radius: 100px;
+    padding: 10px 18px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brown);
+    transition: all 0.2s;
+  }
+  .pill:hover {
+    background: var(--brown);
+    color: var(--cream);
+    transform: translateY(-2px);
+  }
+
+  .about-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .info-card {
+    background: var(--warm-white);
+    border: 2px solid var(--brown);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .info-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+    box-shadow: 6px 8px 0 var(--brown);
+  }
+  .info-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 16px;
+  }
+  .info-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--dark-brown);
+  }
+  .info-list li::before {
+    content: '✦';
+    color: var(--orange);
+    font-size: 0.7rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .exp-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .exp-year {
+    background: var(--brown);
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .exp-text strong {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--brown);
+    margin-bottom: 2px;
+  }
+  .exp-text span {
+    font-size: 0.82rem;
+    color: var(--dark-brown);
+    opacity: 0.7;
+    font-style: italic;
+  }
+
+  .software-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--brown);
+    color: var(--cream);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .badge:hover { background: var(--orange); transform: scale(1.05); }
+  .badge-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+  }
+
+  /* DIVIDER */
+  .stripe-divider {
+    display: flex;
+    gap: 0;
+    height: 8px;
+  }
+  .stripe-divider span {
+    flex: 1;
+    display: block;
+    height: 100%;
+  }
+  .stripe-divider span:nth-child(4n+1) { background: var(--teal); }
+  .stripe-divider span:nth-child(4n+2) { background: var(--red); }
+  .stripe-divider span:nth-child(4n+3) { background: var(--orange); }
+  .stripe-divider span:nth-child(4n+4) { background: var(--yellow); }
+
+  /* WORK */
+  .work {
+    padding: 120px 60px;
+    position: relative;
+  }
+  .work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .work-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 900;
+    color: var(--brown);
+    line-height: 1;
+  }
+  .work-title em {
+    font-style: italic;
+    color: var(--orange);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .work-card {
+    background: var(--warm-white);
+    border: 2px solid var(--brown);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  .work-card:hover {
+    transform: translateY(-10px) rotate(0.5deg);
+    box-shadow: 8px 12px 0 var(--brown);
+  }
+  .work-card.featured {
+    grid-column: span 2;
+  }
+  .work-card-visual {
+    background: var(--cream);
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    border-bottom: 2px solid var(--brown);
+    position: relative;
+    overflow: hidden;
+  }
+  .work-card.featured .work-card-visual { height: 280px; }
+  .work-card-visual-bg {
+    position: absolute;
+    inset: 0;
+    opacity: 0.15;
+    background-size: cover;
+    background-position: center;
+  }
+  .work-card-visual-icon {
+    position: relative;
+    z-index: 1;
+    font-size: 4.5rem;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+    transition: transform 0.3s ease;
+  }
+  .work-card:hover .work-card-visual-icon { transform: scale(1.1) rotate(-5deg); }
+
+  .work-card-body {
+    padding: 24px;
+  }
+  .work-card-cat {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+  .work-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .work-card-desc {
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--dark-brown);
+    opacity: 0.75;
+  }
+  .work-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-top: 1.5px solid rgba(92,36,16,0.15);
+  }
+  .work-tool {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brown);
+    opacity: 0.7;
+  }
+  .work-tool-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+  .work-arrow {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cream);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .work-card:hover .work-arrow {
+    background: var(--orange);
+    transform: rotate(45deg);
+  }
+
+  .work-card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.work-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 🔥 biar penuh & aesthetic di grid */
+}
+
+  /* BG decorations inside cards */
+  .bg-school-mag { background: linear-gradient(135deg, #c84b2f, #e8813a); }
+  .bg-soap { background: linear-gradient(135deg, #2e7a72, #4aaa9e); }
+  .bg-charta { background: linear-gradient(135deg, #c84b2f, #8b1a1a); }
+  .bg-food { background: linear-gradient(135deg, #e8813a, #f0c040); }
+  .bg-ekotek { background: linear-gradient(135deg, #2e7a72, #1a4a44); }
+  .bg-trumun { background: linear-gradient(135deg, #5c2410, #c84b2f); }
+  .bg-insta { background: linear-gradient(135deg, #e8813a, #c84b2f); }
+  .bg-regal { background: linear-gradient(135deg, #e8c4a8, #f0c040); }
+
+  /* SKILLS section */
+  .skills-section {
+    padding: 120px 60px;
+    background: var(--brown);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+  .skills-section::before {
+    content: 'SKILLS';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 20rem;
+    font-weight: 900;
+    opacity: 0.04;
+    color: var(--cream);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .skills-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  .skills-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+  }
+  .skills-title em { color: var(--orange); font-style: italic; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .skill-item {
+    background: rgba(250,244,232,0.08);
+    border: 1.5px solid rgba(250,244,232,0.15);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+  }
+  .skill-item:hover {
+    background: rgba(250,244,232,0.15);
+    border-color: var(--orange);
+    transform: translateY(-4px);
+  }
+  .skill-icon { font-size: 2rem; margin-bottom: 12px; }
+  .skill-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .skill-desc {
+    font-size: 0.82rem;
+    color: rgba(250,244,232,0.55);
+    line-height: 1.5;
+  }
+
+  /* EDUCATION */
+  .education {
+    padding: 120px 60px;
+    position: relative;
+  }
+  .edu-timeline {
+    display: flex;
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--brown);
+    z-index: 0;
+  }
+  .edu-node {
+    flex: 1;
+    padding-top: 70px;
+    position: relative;
+    padding-right: 40px;
+  }
+  .edu-node::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 0;
+    width: 20px; height: 20px;
+    background: var(--orange);
+    border: 3px solid var(--brown);
+    border-radius: 50%;
+    z-index: 1;
+  }
+  .edu-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--brown);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .edu-school {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--brown);
+    margin-bottom: 4px;
+  }
+  .edu-detail {
+    font-size: 0.85rem;
+    color: var(--dark-brown);
+    opacity: 0.65;
+    font-style: italic;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 120px 60px;
+    background: var(--warm-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+  .cblob1 { width: 600px; height: 600px; background: var(--orange); top: -200px; left: -200px; }
+  .cblob2 { width: 400px; height: 400px; background: var(--yellow); bottom: -100px; right: -100px; }
+
+  .contact-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 7rem);
+    font-weight: 900;
+    color: var(--brown);
+    line-height: 1;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-big em { color: var(--orange); font-style: italic; }
+  .contact-sub {
+    font-size: 1.1rem;
+    color: var(--dark-brown);
+    opacity: 0.7;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--brown);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.25s;
+    border: 2px solid var(--brown);
+  }
+  .contact-link:hover {
+    background: transparent;
+    color: var(--brown);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(92,36,16,0.2);
+  }
+
+  /* MODAL BACKGROUND */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 99999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+/* IMAGE INSIDE MODAL */
+.modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  animation: zoomIn 0.3s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+  /* FOOTER */
+  footer {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+  .footer-logo span { color: var(--orange); }
+  .footer-copy {
+    font-size: 0.82rem;
+    opacity: 0.5;
+  }
+
+  /* Star decoration */
+  .star {
+    display: inline-block;
+    color: var(--yellow);
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* Sparkle elements */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+  }
+  .sparkle::before, .sparkle::after {
+    content: '✦';
+    position: absolute;
+    font-size: inherit;
+    color: inherit;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  .sparkle::after { animation-delay: 1.5s; }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.5); }
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--orange);
+    padding: 16px 0;
+    border-top: 2px solid var(--brown);
+    border-bottom: 2px solid var(--brown);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    padding: 0 32px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .marquee-item::after {
+    content: '★';
+    color: var(--yellow);
+    font-size: 0.9rem;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .about { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+    .work { padding: 80px 24px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .work-card.featured { grid-column: auto; }
+    .skills-section { padding: 80px 24px; }
+    .skills-inner { grid-template-columns: 1fr; gap: 48px; }
+    .education { padding: 80px 24px; }
+    .edu-timeline { flex-direction: column; gap: 32px; }
+    .edu-timeline::before { display: none; }
+    .edu-node { padding-top: 0; padding-left: 32px; }
+    .edu-node::before { top: 2px; }
+    .contact { padding: 80px 24px; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mi<span>chiko</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-blob blob1"></div>
+  <div class="hero-bg-blob blob2"></div>
+  <div class="hero-bg-blob blob3"></div>
+
+  <div class="hero-tag">My Design Journey ✦ Portfolio</div>
+  <h1 class="hero-title">
+    Portfolio<br>
+    <span class="outline"></span><span class="orange"></span>
+  </h1>
+  <p class="hero-subtitle">設計作品集</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-primary">View My Work →</a>
+    <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+  </div>
+
+  <div class="hero-scroll">Scroll down</div>
+  <div class="hero-corner-stripes">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Poster Design</span>
+    <span class="marquee-item">Social Media</span>
+    <span class="marquee-item">Certificates</span>
+    <span class="marquee-item">Web Design</span>
+    <span class="marquee-item">School Magazine</span>
+    <span class="marquee-item">Canva</span>
+    <span class="marquee-item">Adobe Illustrator</span>
+    <span class="marquee-item">Poster Design</span>
+    <span class="marquee-item">Social Media</span>
+    <span class="marquee-item">Certificates</span>
+    <span class="marquee-item">Web Design</span>
+    <span class="marquee-item">School Magazine</span>
+    <span class="marquee-item">Canva</span>
+    <span class="marquee-item">Adobe Illustrator</span>
+    <span class="marquee-item">Adobe Photoshop</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="section-label">About Me</div>
+    <h2 class="about-title">Hello, you can call me Chiko/劉琴佳
+    </h2>
+    <p class="about-text">Hi! My name is Michiko — a Second Year Information Management student in Chaoyang University of Technology (朝陽科技大學). I'm eager to further develop my knowledge and sharpen my skills in the world of design and programming.</p>
+    <p class="about-text">I think of myself as someone who works hard and is adaptable. Always ready to take on new creative challenges and grow through every project.</p>
+    <div class="contact-pills">
+      <div class="pill">✉ michikoliunaldi142@gmail.com</div>
+      <div class="pill">📞 +886 981884046</div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="info-card">
+      <div class="info-card-title">🎓 Education</div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="exp-item">
+          <span class="exp-year">2024 - 2028</span>
+          <div class="exp-text">
+            <strong>Chaoyang University of Technology</strong>
+            <span>Majoring in Information Management</span>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">Experience 經驗</div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="exp-item">
+          <span class="exp-year">2022–2023</span>
+          <div class="exp-text">
+            <strong>Journalistic Extracurricular</strong>
+            <span>Design Department</span>
+          </div>
+        </div>
+        <div class="exp-item">
+          <span class="exp-year">2022–2024</span>
+          <div class="exp-text">
+            <strong>TRUMUN Staff</strong>
+            <span>Design Department</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🛠 Software</div>
+      <div class="software-badges">
+        <div class="badge"><span class="badge-dot"></span>Canva</div>
+        <div class="badge"><span class="badge-dot"></span>Adobe Illustrator</div>
+        <div class="badge"><span class="badge-dot"></span>Adobe Photoshop</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIPE DIVIDER -->
+<div class="stripe-divider">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- WORK -->
+<section class="work" id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-label">Portfolio</div>
+      <h2 class="work-title">Selected<br><em>Work</em></h2>
+    </div>
+    <p style="max-width:320px;font-size:0.95rem;line-height:1.7;opacity:0.7;">A collection of design projects spanning posters, certificates, social media, and web design.</p>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- CARD -->
+<div class="work-card featured">
+  
+  <div class="work-card-visual">
+    <img src="jurnalistik.jpg.jpg" 
+         alt="School Magazine MPLS" 
+         class="work-card-img"
+         onclick="openModal(this)">
+    <span class="work-card-visual-icon">📖</span>
+  </div>
+
+  <div class="work-card-body">
+    <div class="work-card-cat">Journalistic Extracurricular · School Magazine</div>
+    <div class="work-card-name">School Magazine — MPLS Edition</div>
+    <div class="work-card-desc">
+      A semester magazine summarizing school events over six months.
+    </div>
+  </div>
+
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Adobe Ilustrator</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+
+</div>
+
+<!-- MODAL (ADD THIS ONCE in your page) -->
+<div id="imageModal" class="modal" onclick="closeModal()">
+  <img class="modal-content" id="modalImg">
+</div>
+
+<!-- CARD 1 -->
+<div class="work-card">
+  <div class="work-card-visual">
+    <img src="banner.jpg.jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">School Project · Layout</div>
+    <div class="work-card-name">Cultural Food Infographic – Balinese Cuisine</div>
+    <div class="work-card-desc">
+Created a visually appealing poster showcasing traditional Balinese foods, combining images, annotations, and decorative elements    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Adobe Photoshop</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<!-- CARD 2 -->
+<div class="work-card">
+  <div class="work-card-visual">
+    <img src="posterj.jpg.jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">School Poster · Competition</div>
+    <div class="work-card-name">Charta Creativity Clash 2023</div>
+    <div class="work-card-desc">
+      Official guideline poster for competition.
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Adobe Illustrator</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<!-- CARD 3 -->
+<div class="work-card">
+  <div class="work-card-visual">
+    <img src="Portofolio.pdf (1).jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">Food Poster · Menu Design</div>
+    <div class="work-card-name">Regal Cake Pops</div>
+    <div class="work-card-desc">
+      Promotional poster and menu design.
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Adobe Ilustrator + Photoshop</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<!-- CARD 4 (FEATURED) -->
+<div class="work-card featured">
+  <div class="work-card-visual">
+    <img src="ekotek.jpg.jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">Competition Poster · Infographic</div>
+    <div class="work-card-name">EKOTEK — Biomass Infographic</div>
+    <div class="work-card-desc">
+      Posters raising awareness about green technology.
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Adobe Illustrator</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<!-- CARD 5 -->
+<div class="work-card">
+  <div class="work-card-visual">
+    <img src="Portofolio.pdf.jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">Certificate Design · TRUMUN</div>
+    <div class="work-card-name">TRUMUN Junior Certificates</div>
+    <div class="work-card-desc">
+      Full suite of official certificates.
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Canva</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<!-- CARD 6 -->
+<div class="work-card">
+  <div class="work-card-visual">
+    <img src="ig.jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">Social Media · Instagram</div>
+    <div class="work-card-name">Instagram Feed Design</div>
+    <div class="work-card-desc">
+      Instagram posts for events and recruitment.
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Canva</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<!-- CARD 7 (FEATURED) -->
+<div class="work-card featured">
+  <div class="work-card-visual">
+    <img src="Portofolio.pdf (2).jpg" class="work-card-img" onclick="openModal(this)">
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">Website Design · UI</div>
+    <div class="work-card-name">Regal Pop Website</div>
+    <div class="work-card-desc">
+      Full website design for Regal Cake Pops business.
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>Adobe Photoshop + Illustrator</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+<div class="work-card featured">
+  <div class="work-card-visual">
+     <video autoplay muted loop playsinline class="work-card-video">
+      <source src="seoul_hana.mp4".mp4" type="video/mp4">
+    </video>
+
+    
+
+
+  </div>
+  <div class="work-card-body">
+    <div class="work-card-cat">Website Design · UI</div>
+    <div class="work-card-name">Seoul Hana Restaurant </div>
+    <div class="work-card-desc">
+      A Functional website for a restaurant, using wampserver64 as local hosting
+    </div>
+  </div>
+  <div class="work-card-footer">
+    <div class="work-tool"><span class="work-tool-dot"></span>HTML, CSS, JavaScript, Wampserver64</div>
+    <div class="work-arrow" onclick="openFromArrow(this)">→</div>
+  </div>
+</div>
+
+  
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div>
+      <div class="section-label" style="color:var(--orange);">What I Do</div>
+      <h2 class="skills-title">My<br><em>Skills</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-icon">🖼</div>
+        <div class="skill-name">Poster Design</div>
+        <div class="skill-desc">Event, competition, and promotional posters with strong visual hierarchy</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📐</div>
+        <div class="skill-name">Background Layout</div>
+        <div class="skill-desc">Magazine spreads, editorial layouts, and multi-page document design</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📲</div>
+        <div class="skill-name">Social Media Feed</div>
+        <div class="skill-desc">Instagram and Tiktok for a consistent brand identity across platforms</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📦</div>
+        <div class="skill-name">Packaging</div>
+        <div class="skill-desc">Product packaging and visual identity for small business ventures</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">🌐</div>
+        <div class="skill-name">UI/UX Design</div>
+        <div class="skill-desc">Ensuring digital tools, websites, and simple apps are intuitive and visually appealing </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-icon">📽️</div>
+        <div class="skill-name">Video Content</div>
+        <div class="skill-desc">Producing dynamic visual content for digital platforms to increase engagement </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIPE DIVIDER -->
+<div class="stripe-divider">
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-blob cblob1"></div>
+  <div class="contact-blob cblob2"></div>
+  <div class="section-label" style="justify-content:center;">Let's Connect</div>
+  <h2 class="contact-big">Looking Forward<br>To Connect <em>With You</em></h2>
+  <p class="contact-sub">Whether you have a project in mind or just want to say hi — feel free to reach out!</p>
+  <div class="contact-links">
+    <a href="mailto:michikoliunaldi12@gmail.com" class="contact-link">✉ michikoliunaldi142@gmail.com</a>
+    <a href="tel:+6285882562986" class="contact-link">📞 +886 981884046</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mi<span>chiko</span></div>
+  <div class="footer-copy">©My Design Journey</div>
+  <div style="display:flex;gap:12px;">
+    <span style="font-size:0.82rem;opacity:0.5">Taichung, Taiwan</span>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button, .work-card, .info-card, .skill-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1.8)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    });
+  });
+
+  function openModal(img) {
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+
+  modal.style.display = "flex";
+  modalImg.src = img.src;
+}
+
+function closeModal() {
+  document.getElementById("imageModal").style.display = "none";
+}
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.work-card, .info-card, .skill-item, .edu-node').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(40px)';
+    el.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
+    observer.observe(el);
+  });
+
+  function openFromArrow(el) {
+  const card = el.closest(".work-card");
+
+  const img = card.querySelector("img");
+  const video = card.querySelector("video");
+
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+
+  // kalau ada gambar
+  if (img) {
+    modal.style.display = "flex";
+    modalImg.src = img.src;
+  }
+
+  // kalau nanti mau support video juga
+  else if (video) {
+    if (video.requestFullscreen) {
+      video.requestFullscreen();
+    }
+  }
+}
+</script>
+</body>
+</html>
